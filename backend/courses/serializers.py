@@ -72,6 +72,7 @@ class CreateCourseSerializer(serializers.ModelSerializer):
         model = Course
         fields = [
             'title',
+            'instructor_name',
             'description',
             'price',
             'thumbnail_url',

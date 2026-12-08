@@ -126,44 +126,81 @@ function CourseLearning() {
   };
 
   const renderVideo = () => {
-    if (!currentLesson?.video_url) {
-      return (
-        <div className="flex h-72 items-center justify-center rounded-3xl border border-dashed border-white/10 bg-white/5 text-center text-gray-400">
-          Video content is not available for this lesson yet.
-        </div>
-      );
-    }
-
-    const url = currentLesson.video_url;
-
-    if (url.includes("youtube.com") || url.includes("youtu.be")) {
-      const embedUrl = url.includes("youtube.com/watch?v=")
-        ? url.replace("youtube.com/watch?v=", "youtube.com/embed/").split("&")[0]
-        : url.includes("youtu.be/")
-          ? url.replace("youtu.be/", "youtube.com/embed/")
-          : url;
-
-      return (
-        <div className="overflow-hidden rounded-3xl border border-white/10 bg-black">
-          <iframe
-            src={embedUrl}
-            title={currentLesson.title}
-            className="h-[420px] w-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
-      );
-    }
-
+  if (!currentLesson?.video_url) {
     return (
-      <video
-        src={currentLesson.video_url}
-        controls
-        className="h-[420px] w-full rounded-3xl border border-white/10 bg-black object-cover"
-      />
+      <div className="flex h-72 items-center justify-center rounded-3xl border border-dashed border-white/10 bg-white/5 text-center text-gray-400">
+        Video content is not available for this lesson yet.
+      </div>
     );
-  };
+  }
+
+  const url = currentLesson.video_url.trim();
+  let embedUrl = null;
+
+  try {
+    const parsedUrl = new URL(
+      url.startsWith("http") ? url : `https://${url}`
+    );
+
+    const hostname = parsedUrl.hostname.replace(/^www\./, "");
+    let videoId = "";
+
+    if (hostname === "youtu.be") {
+      videoId = parsedUrl.pathname.split("/")[1];
+    } else if (
+      hostname === "youtube.com" ||
+      hostname === "m.youtube.com" ||
+      hostname === "youtube-nocookie.com"
+    ) {
+      if (parsedUrl.pathname === "/watch") {
+        videoId = parsedUrl.searchParams.get("v");
+      } else if (
+        parsedUrl.pathname.startsWith("/embed/") ||
+        parsedUrl.pathname.startsWith("/shorts/") ||
+        parsedUrl.pathname.startsWith("/live/")
+      ) {
+        videoId = parsedUrl.pathname.split("/")[2];
+      }
+    }
+
+    if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+      embedUrl = `https://www.youtube.com/embed/${videoId}`;
+    }
+  } catch {
+    embedUrl = null;
+  }
+
+  if (embedUrl) {
+    return (
+      <div className="overflow-hidden rounded-3xl border border-white/10 bg-black">
+        <iframe
+          src={embedUrl}
+          title={currentLesson.title}
+          className="aspect-video w-full"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      </div>
+    );
+  }
+
+  if (url.includes("youtube.com") || url.includes("youtu.be")) {
+    return (
+      <div className="flex h-72 items-center justify-center rounded-3xl border border-dashed border-white/10 bg-white/5 p-6 text-center text-gray-400">
+        Invalid YouTube URL. Please check the video link.
+      </div>
+    );
+  }
+
+  return (
+    <video
+      src={url}
+      controls
+      className="h-105 w-full rounded-3xl border border-white/10 bg-black object-contain"
+    />
+  );
+};
 
   if (loading) {
     return (
@@ -280,7 +317,7 @@ function CourseLearning() {
 
                   <div className="mb-6 h-2.5 rounded-full bg-white/5">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-purple-500 to-orange-400"
+                      className="h-full rounded-full bg-linear-to-r from-purple-500 to-orange-400"
                       style={{ width: `${Math.min(courseProgress.completion_percentage || 0, 100)}%` }}
                     />
                   </div>
@@ -301,7 +338,7 @@ function CourseLearning() {
                         type="button"
                         disabled={currentIndex >= lessons.length - 1 || saving}
                         onClick={() => setCurrentIndex((index) => Math.min(index + 1, lessons.length - 1))}
-                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+                        className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-purple-600 to-orange-500 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         Next
                         <ChevronRight className="h-4 w-4" />

@@ -1,12 +1,22 @@
 import { ArrowLeft } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-export default function BackButton({ fallbackTo = "/", label = "Back" }) {
+export default function BackButton({
+  fallbackTo = "/",
+  label = "Back",
+  direct = false,
+}) {
   const navigate = useNavigate();
   const location = useLocation();
 
   const handleBack = () => {
+    if (direct) {
+      navigate(fallbackTo, { replace: true });
+      return;
+    }
+
     const historyState = window.history.state;
+
     const hasRouterHistory =
       Number.isInteger(historyState?.idx) &&
       historyState.idx > 0 &&
