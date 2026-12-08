@@ -207,7 +207,7 @@ function CourseDetails() {
       <div className="mx-auto max-w-6xl">
         <BackButton fallbackTo="/courses" label="Back to Courses" />
 
-        <div className="rounded-[32px] border border-white/10 bg-[#101018]/85 p-6 md:p-8">
+        <div className="rounded-4xl border border-white/10 bg-[#101018]/85 p-6 md:p-8">
           <div className="grid gap-8 lg:grid-cols-[1.4fr_0.6fr]">
             <div>
               <p className="text-sm uppercase tracking-[0.2em] text-purple-300">Course</p>
@@ -215,7 +215,7 @@ function CourseDetails() {
               <p className="mt-4 max-w-2xl text-gray-300">{course.description}</p>
 
               <div className="mt-6 flex flex-wrap gap-3 text-sm text-gray-400">
-                <span className="rounded-full bg-white/5 px-3 py-1.5">Instructor: {course.instructor || "Learnova"}</span>
+                <span className="rounded-full bg-white/5 px-3 py-1.5">Instructor: {course.instructor_name || "Learnova"}</span>
                 <span className="rounded-full bg-white/5 px-3 py-1.5">Price: ₹{Number(course.price || 0)}</span>
                 <span className="rounded-full bg-white/5 px-3 py-1.5">Rating: {Number(ratingSummary.average_rating || 0).toFixed(1)} ({ratingSummary.total_reviews || 0})</span>
               </div>
@@ -233,7 +233,7 @@ function CourseDetails() {
               {isEnrolled ? (
                 <Link
                   to={`/courses/${courseId}/learn`}
-                  className="mt-5 block w-full rounded-xl bg-gradient-to-r from-purple-600 to-orange-500 px-4 py-3 text-center font-semibold text-white"
+                  className="mt-5 block w-full rounded-xl bg-linear-to-r from-purple-600 to-orange-500 px-4 py-3 text-center font-semibold text-white"
                 >
                   Resume learning
                 </Link>
@@ -242,7 +242,7 @@ function CourseDetails() {
                   type="button"
                   disabled={enrolling}
                   onClick={handleEnroll}
-                  className="mt-5 w-full rounded-xl bg-gradient-to-r from-purple-600 to-orange-500 px-4 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70"
+                  className="mt-5 w-full rounded-xl bg-linear-to-r from-purple-600 to-orange-500 px-4 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {enrolling ? "Processing..." : "Enroll now"}
                 </button>

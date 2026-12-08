@@ -4,6 +4,7 @@ from accounts.models import User
 # Create your models here.
 class Course(models.Model):
     title = models.CharField(max_length=200)
+    instructor_name = models.CharField(max_length=150, blank=True, default="")
     description = models.TextField(max_length=1000)
     price = models.DecimalField(
     max_digits=10,
@@ -50,7 +51,7 @@ class Lesson(models.Model):
 
     title = models.CharField(max_length=200)
 
-    video_url = models.URLField()
+    video_url = models.URLField(max_length=500)
 
     duration = models.IntegerField(
         help_text="Duration in minutes"

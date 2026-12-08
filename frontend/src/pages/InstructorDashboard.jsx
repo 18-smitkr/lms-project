@@ -18,6 +18,7 @@ import Brand from "../components/Brand";
 
 const emptyCourseForm = {
   title: "",
+  instructor_name: "",
   description: "",
   price: "0",
   thumbnail_url: "",
@@ -165,6 +166,7 @@ function InstructorDashboard() {
     try {
       const payload = {
         title: courseForm.title.trim(),
+        instructor_name: courseForm.instructor_name.trim(),
         description: courseForm.description.trim(),
         price: Number(courseForm.price || 0),
         thumbnail_url: courseForm.thumbnail_url.trim(),
@@ -199,6 +201,7 @@ function InstructorDashboard() {
     setSelectedCourseId(course.id);
     setCourseForm({
       title: course.title,
+      instructor_name: course.instructor_name || "",
       description: course.description,
       price: course.price ?? 0,
       thumbnail_url: course.thumbnail_url || "",
@@ -458,6 +461,23 @@ function InstructorDashboard() {
                   placeholder="Enter a course title"
                 />
               </div>
+              <div>
+                <label className="mb-2 block text-sm text-gray-300">
+                  Instructor Name
+                </label>
+                <input
+                  type="text"
+                  value={courseForm.instructor_name}
+                  onChange={(event) =>
+                    setCourseForm((current) => ({
+                      ...current,
+                      instructor_name: event.target.value,
+                    }))
+                  }
+                  className="w-full rounded-2xl border border-white/10 bg-[#151521] px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none"
+                  placeholder="Enter instructor's name"
+                />
+              </div>
 
               <div>
                 <label className="mb-2 block text-sm text-gray-300">Description</label>
@@ -485,7 +505,7 @@ function InstructorDashboard() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-purple-600 to-orange-500 px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Plus className="h-4 w-4" />
                 {saving ? "Saving..." : editingCourseId ? "Save course" : "Create course"}
@@ -542,11 +562,10 @@ function InstructorDashboard() {
                       }
                     }}
                     style={isSelected ? { backgroundColor: "rgb(254 88 13 / 6%)" } : undefined}
-                    className={`cursor-pointer rounded-3xl border p-5 transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FE580D] ${
-                      isSelected
+                    className={`cursor-pointer rounded-3xl border p-5 transition duration-200 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#FE580D] ${isSelected
                         ? "border-[#FE580D]"
                         : "border-white/10 bg-white/5 hover:border-[#FE580D]/60 hover:bg-white/10"
-                    }`}
+                      }`}
                   >
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <h3 className="text-xl font-bold text-white">{course.title}</h3>
@@ -590,7 +609,7 @@ function InstructorDashboard() {
                     className="w-full rounded-2xl border border-white/10 bg-[#151521] px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none"
                     placeholder="Module title"
                   />
-                  <button type="submit" disabled={saving} className="rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-4 py-2 font-semibold text-white disabled:opacity-60">
+                  <button type="submit" disabled={saving} className="rounded-full bg-linear-to-r from-purple-600 to-orange-500 px-4 py-2 font-semibold text-white disabled:opacity-60">
                     Add module
                   </button>
                 </form>
@@ -669,7 +688,7 @@ function InstructorDashboard() {
                     placeholder="Duration in minutes"
                   />
 
-                  <button type="submit" disabled={saving} className="rounded-full bg-gradient-to-r from-purple-600 to-orange-500 px-4 py-2 font-semibold text-white disabled:opacity-60">
+                  <button type="submit" disabled={saving} className="rounded-full bg-linear-to-r from-purple-600 to-orange-500 px-4 py-2 font-semibold text-white disabled:opacity-60">
                     {editingLessonId ? "Save lesson" : "Create lesson"}
                   </button>
                   {editingLessonId && <button type="button" onClick={() => { setEditingLessonId(null); setLessonForm(emptyLessonForm); }} className="ml-3 text-sm text-gray-400">Cancel</button>}
@@ -688,7 +707,7 @@ function InstructorDashboard() {
                 <p className="mt-3 rounded-2xl border border-dashed border-white/10 p-4 text-sm text-gray-400">No students are enrolled in this course.</p>
               ) : (
                 <div className="mt-3 overflow-x-auto rounded-2xl border border-white/10">
-                  <table className="w-full min-w-[560px] text-left text-sm">
+                  <table className="w-full min-w-140 text-left text-sm">
                     <thead className="bg-white/5 text-gray-400"><tr><th className="p-3">Student</th><th className="p-3">Enrolled</th><th className="p-3">Lessons complete</th><th className="p-3">Progress</th></tr></thead>
                     <tbody>{courseStudents.map((student) => (
                       <tr key={student.id} className="border-t border-white/10 text-gray-200">
@@ -711,7 +730,7 @@ function InstructorDashboard() {
 
 function StatCard({ icon, label, value }) {
   return (
-    <div className="rounded-[24px] border border-white/10 bg-[#101018]/85 p-5">
+    <div className="rounded-3xl border border-white/10 bg-[#101018]/85 p-5">
       <div className="flex items-center justify-between">
         <span className="text-sm text-gray-400">{label}</span>
         <div className="rounded-xl bg-purple-500/10 p-2 text-purple-300">{icon}</div>

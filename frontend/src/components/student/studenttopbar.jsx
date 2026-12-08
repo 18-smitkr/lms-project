@@ -107,7 +107,7 @@
 import ProfileDropdown from "./ProfileDropdown";
 import { Menu } from "lucide-react";
 
-export default function Topbar({ onMenuClick, isMenuOpen, title="Dashboard" }) {
+export default function Topbar({ onMenuClick, isMenuOpen, title = "Dashboard" }) {
   return (
     <header className="sticky top-0 z-30 border-b border-[#E5E9EF] bg-white/95 backdrop-blur">
       <div className="flex min-h-16 items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
@@ -118,7 +118,7 @@ export default function Topbar({ onMenuClick, isMenuOpen, title="Dashboard" }) {
             aria-label="Open student navigation"
             aria-controls="student-sidebar"
             aria-expanded={isMenuOpen}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E7E7E7] bg-white text-[#7D7D7D] transition hover:border-[#FE580D] hover:text-[#C44808] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[#FE580D]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E7E7E7] bg-white text-[#7D7D7D] transition hover:border-[#FE580D] hover:text-[#C44808] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[#FE580D] md:hidden"
           >
             <Menu size={20} aria-hidden="true" />
           </button>
