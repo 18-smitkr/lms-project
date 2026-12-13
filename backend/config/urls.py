@@ -20,11 +20,15 @@ from courses import urls as courses_urls
 from accounts import urls as accounts_urls
 from payments import urls as payments_urls
 from progress import urls as progress_urls 
+from studyspace import urls as studyspace_urls
 # JWT Authentication Views--> for token generation and refresh
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
 )
+from django.conf import settings
+from django.conf.urls.static import static
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -60,4 +64,15 @@ urlpatterns = [
     
     # Including reviews app URLs under the /api/reviews/ path, which will route requests to the views defined in the reviews app's urls.py file, allowing for modular organization of API endpoints related to course reviews and feedback
     path('api/reviews/',include('reviews.urls')),
+    #Including studyspace app URLs under the /api/studyspace/ path, which will route requests to the views defined in the studyspace app's urls.py file, allowing for modular organization of API endpoints related to study space management and interactions
+    path('api/studyspace/', include('studyspace.urls')),
 ]
+# Serving media files during development
+# it checks if the DEBUG setting is True, and if so, it appends a URL pattern to serve media files from the MEDIA_URL path, using the MEDIA_ROOT directory as the document root. This allows developers to access uploaded media files during development without needing a separate web server configuration.
+# in interviews say we have used django's static function to serve media files during development, which is a common practice for handling user-uploaded content in a local development environment.
+# in production, media files should be served by a dedicated web server or cloud storage service for better performance and security.
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )
