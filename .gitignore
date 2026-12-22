@@ -7,3 +7,8 @@ venv/
 .env
 # Local database backup
 learnova_restore.json
+
+# Sensitive database backups
+learnova_backup.json
+learnova_backup_utf8.json
+learnova_restore.json
